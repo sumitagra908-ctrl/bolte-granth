@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+  --color-saffron: #E65100;
+  --color-saffron-dark: #C24100;
+  --color-gold: #D4AF37;
+  --color-gold-soft: #F3E5B5;
+  --color-ivory: #FFFDF7;
+  --color-ivory-muted: #F7F2E7;
+  --color-sand: #ECE2CE;
+  --color-maroon: #6A1B1A;
+  --color-maroon-dark: #4E1211;
+  --color-ink: #2C1A18;
+  --color-ink-muted: #5F4A47;
+  --font-serif: "Playfair Display", "Noto Serif Devanagari", Georgia, serif;
+  --font-sans: "DM Sans", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-saffron);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+@keyframes wave-bar {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.audio-wave-bar {
+  transform-origin: bottom;
+  animation: wave-bar 0.9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .audio-wave-bar {
+    animation: none;
+    transform: scaleY(0.7);
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
